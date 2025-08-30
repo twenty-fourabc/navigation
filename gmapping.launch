@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- We resume the logic in empty_world.launch, changing only the name of the world to be launched -->
+  <!-- 启动Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find my_robot_gazebo)/worlds/robocup_home.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+
+
+  <!-- Spawn a robot into Gazebo -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" args="-file $(find my_robot_description)/models/wpb_home.model -urdf -model wpb_home" />
+
+  <!-- Robot Description -->
+  <arg name="model" default="$(find my_robot_description)/models/wpb_home.model"/>
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)" />
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <!-- Gmapping -->
+<node pkg="gmapping" type="slam_gmapping" name="slam_gmapping">
+  <param name="base_frame" value="base_footprint"/>
+  <param name="odom_frame" value="odom"/>      <!-- 里程计坐标系 -->
+  <param name="scan_topic" value="/scan"/>    <!-- 激光雷达话题（需与机器人发布的一致） -->
+  <param name="map_update_interval" value="5.0"/> <!-- 地图更新频率（秒） -->
+</node>
+
+
+<!-- Rviz -->
+  <arg name="rvizconfig" default="$(find my_robot_navigation)/rviz/nav.rviz" />
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+
+
+<!-- 键盘控制节点 -->
+<node pkg="teleop_twist_keyboard" type="teleop_twist_keyboard.py" name="teleop_keyboard" output="screen">
+  <!-- 设置发布的速度指令话题（需与机器人控制节点订阅的话题一致） -->
+  <remap from="cmd_vel" to="/cmd_vel"/>
+  <!-- 配置最大速度参数（根据机器人实际性能调整） -->
+  <param name="linear_speed" value="1"/>    <!-- 最大线速度（m/s） -->
+  <param name="angular_speed" value="1.0"/>   <!-- 最大角速度（rad/s） -->
+  <param name="scale_linear" value="0.1"/>    <!-- 线速度缩放系数（实际速度 = 按键次数 × 该值） -->
+  <param name="scale_angular" value="0.4"/>   <!-- 角速度缩放系数 -->
+</node>
+
+
+</launch>

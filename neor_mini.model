@@ -1,0 +1,696 @@
+<sdf version='1.7'>
+  <model name='neor_mini'>
+    <link name='base_link'>
+      <inertial>
+        <pose>0.03065 -1.8e-05 0.055872 0 -0 0</pose>
+        <mass>1.72618</mass>
+        <inertia>
+          <ixx>0.0107311</ixx>
+          <ixy>-3.24165e-08</ixy>
+          <ixz>0.00169189</ixz>
+          <iyy>0.0198872</iyy>
+          <iyz>2.40253e-07</iyz>
+          <izz>0.0269842</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='base_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__laser_link_visual_1'>
+        <pose>0 0 0.13 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.03</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__laser_link2_visual_2'>
+        <pose>0.03 0 0.112 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.02</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/GreyTransparent</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__camera_link_visual_3'>
+        <pose>0.12 0 0.12 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.01 0.06 0.017</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <visual name='base_link_fixed_joint_lump__imu_link_visual_4'>
+        <pose>-0.1 0 0.02 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.015 0.015 0.007</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <sensor name='Top_laser_sensor' type='ray'>
+        <visualize>0</visualize>
+        <update_rate>40</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.01</min>
+            <max>12</max>
+            <resolution>0.05</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+        <plugin name='gazebo_ros_head_laser_controller' filename='libgazebo_ros_laser.so'>
+          <topicName>/scan</topicName>
+          <frameName>laser_link</frameName>
+        </plugin>
+        <pose>0 0 0.13 0 -0 0</pose>
+      </sensor>
+      <sensor name='camera1' type='camera'>
+        <update_rate>30</update_rate>
+        <camera name='head'>
+          <horizontal_fov>1.39626</horizontal_fov>
+          <image>
+            <width>800</width>
+            <height>800</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>300</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.007</stddev>
+          </noise>
+        </camera>
+        <plugin name='camera_controller' filename='libgazebo_ros_camera.so'>
+          <alwaysOn>1</alwaysOn>
+          <updateRate>0.0</updateRate>
+          <cameraName>/camera1</cameraName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <frameName>base_link</frameName>
+          <hackBaseline>0.07</hackBaseline>
+          <distortionK1>0.0</distortionK1>
+          <distortionK2>0.0</distortionK2>
+          <distortionK3>0.0</distortionK3>
+          <distortionT1>0.0</distortionT1>
+          <distortionT2>0.0</distortionT2>
+        </plugin>
+        <pose>0.12 0 0.12 0 -0 0</pose>
+      </sensor>
+      <gravity>1</gravity>
+      <sensor name='imu_sensor' type='imu'>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <visualize>1</visualize>
+        <topic>__default_topic__</topic>
+        <plugin name='imu_plugin' filename='libgazebo_ros_imu_sensor.so'>
+          <topicName>imu</topicName>
+          <bodyName>imu_link</bodyName>
+          <updateRateHZ>10.0</updateRateHZ>
+          <gaussianNoise>0.0</gaussianNoise>
+          <xyzOffset>0 0 0</xyzOffset>
+          <rpyOffset>0 0 0</rpyOffset>
+          <frameName>imu_link</frameName>
+          <initialOrientationAsReference>0</initialOrientationAsReference>
+        </plugin>
+        <pose>-0.1 0 0.02 0 -0 0</pose>
+      </sensor>
+    </link>
+    <joint name='front_steer_joint' type='revolute'>
+      <pose relative_to='base_link'>0.172883 0 -0.003766 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>front_steer_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.72</lower>
+          <upper>0.72</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='front_steer_link'>
+      <pose relative_to='front_steer_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0 -0.001125 0 -0 0</pose>
+        <mass>5.65487e-05</mass>
+        <inertia>
+          <ixx>1.32006e-10</ixx>
+          <ixy>1.16322e-26</ixy>
+          <ixz>1.20446e-28</ixz>
+          <iyy>1.32006e-10</iyy>
+          <iyz>-8.66481e-27</iyz>
+          <izz>2.03575e-10</izz>
+        </inertia>
+      </inertial>
+      <collision name='front_steer_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_steer_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='front_steer_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_steer_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='front_steer_left_joint' type='revolute'>
+      <pose relative_to='base_link'>0.17 0.21 0.102 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>front_steer_left_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.69</lower>
+          <upper>0.69</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='front_steer_left_link'>
+      <pose relative_to='front_steer_left_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.000295 -0 0 -0 0</pose>
+        <mass>0.296316</mass>
+        <inertia>
+          <ixx>0.000374692</ixx>
+          <ixy>-9.17172e-08</ixy>
+          <ixz>-2.43188e-12</ixz>
+          <iyy>0.00066103</iyy>
+          <iyz>1.97369e-13</iyz>
+          <izz>0.000374692</izz>
+        </inertia>
+      </inertial>
+      <collision name='front_steer_left_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.001</length>
+            <radius>0.005</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='front_steer_left_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.001</length>
+            <radius>0.005</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <joint name='front_left_wheel_joint' type='revolute'>
+      <pose relative_to='front_steer_left_link'>0 0 -0.06 0 -0 0</pose>
+      <parent>front_steer_left_link</parent>
+      <child>front_left_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='front_left_wheel_link'>
+      <pose relative_to='front_left_wheel_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.000295 0 0 -0 0</pose>
+        <mass>0.296316</mass>
+        <inertia>
+          <ixx>0.000374692</ixx>
+          <ixy>-1.84494e-13</ixy>
+          <ixz>-9.50757e-12</ixz>
+          <iyy>0.00066103</iyy>
+          <iyz>-1.17867e-13</iyz>
+          <izz>0.000374692</izz>
+        </inertia>
+      </inertial>
+      <collision name='front_left_wheel_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_left_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='front_left_wheel_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_left_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <joint name='front_steer_right_joint' type='revolute'>
+      <pose relative_to='base_link'>0.17 -0.21 0.102 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>front_steer_right_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.69</lower>
+          <upper>0.69</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='front_steer_right_link'>
+      <pose relative_to='front_steer_right_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.000295 -0 0 -0 0</pose>
+        <mass>0.296316</mass>
+        <inertia>
+          <ixx>0.000374692</ixx>
+          <ixy>-9.17172e-08</ixy>
+          <ixz>-2.43188e-12</ixz>
+          <iyy>0.00066103</iyy>
+          <iyz>1.97369e-13</iyz>
+          <izz>0.000374692</izz>
+        </inertia>
+      </inertial>
+      <collision name='front_steer_right_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.001</length>
+            <radius>0.005</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='front_steer_right_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.001</length>
+            <radius>0.005</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <joint name='front_right_wheel_joint' type='revolute'>
+      <pose relative_to='front_steer_right_link'>0 0 -0.06 0 -0 0</pose>
+      <parent>front_steer_right_link</parent>
+      <child>front_right_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='front_right_wheel_link'>
+      <pose relative_to='front_right_wheel_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.000295 -0 0 -0 0</pose>
+        <mass>0.296316</mass>
+        <inertia>
+          <ixx>0.000374692</ixx>
+          <ixy>-9.17172e-08</ixy>
+          <ixz>-2.43188e-12</ixz>
+          <iyy>0.00066103</iyy>
+          <iyz>1.97369e-13</iyz>
+          <izz>0.000374692</izz>
+        </inertia>
+      </inertial>
+      <collision name='front_right_wheel_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_right_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='front_right_wheel_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/front_right_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_rear_joint' type='revolute'>
+      <pose relative_to='base_link'>-0.1815 0.228542 0.04 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>left_rear_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>0</effort>
+          <velocity>0</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_rear_link'>
+      <pose relative_to='left_rear_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.019676 0 0 -0 0</pose>
+        <mass>0.295562</mass>
+        <inertia>
+          <ixx>0.000374087</ixx>
+          <ixy>2.19336e-13</ixy>
+          <ixz>-5.50404e-12</ixz>
+          <iyy>0.000661017</iyy>
+          <iyz>-5.10049e-14</iyz>
+          <izz>0.000374087</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_rear_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/left_rear_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='left_rear_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/left_rear_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <joint name='rear_wheel_joint' type='revolute'>
+      <pose relative_to='base_link'>-0.1815 0 0.04 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>rear_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='rear_wheel_link'>
+      <pose relative_to='rear_wheel_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 -0 -0.001125 0 -0 0</pose>
+        <mass>5.65487e-05</mass>
+        <inertia>
+          <ixx>1.32006e-10</ixx>
+          <ixy>-1.9387e-27</ixy>
+          <ixz>2.13771e-26</ixz>
+          <iyy>1.32006e-10</iyy>
+          <iyz>-7.60216e-25</iyz>
+          <izz>2.03575e-10</izz>
+        </inertia>
+      </inertial>
+      <collision name='rear_wheel_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/rear_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='rear_wheel_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/rear_wheel_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_rear_joint' type='revolute'>
+      <pose relative_to='base_link'>-0.1815 -0.228542 0.04 0 -0 0</pose>
+      <parent>base_link</parent>
+      <child>right_rear_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>0</effort>
+          <velocity>0</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_rear_link'>
+      <pose relative_to='right_rear_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.019676 0 0 -0 0</pose>
+        <mass>0.295562</mass>
+        <inertia>
+          <ixx>0.000374087</ixx>
+          <ixy>-2.19338e-13</ixy>
+          <ixz>5.50404e-12</ixz>
+          <iyy>0.000661017</iyy>
+          <iyz>-5.10074e-14</iyz>
+          <izz>0.000374087</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_rear_link_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/right_rear_link.STL</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='right_rear_link_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://neor_mini/meshes/right_rear_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Road</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+    </link>
+    <plugin name='gazebo_ros_control' filename='libgazebo_ros_control.so'>
+      <robotSimType>steer_bot_hardware_gazebo/SteerBotHardwareGazebo</robotSimType>
+      <legacyModeNS>0</legacyModeNS>
+    </plugin>
+    <frame name='2Dlaser_joints' attached_to='base_link'>
+      <pose>0 0 0.13 0 -0 0</pose>
+    </frame>
+    <frame name='laser_link' attached_to='2Dlaser_joints'/>
+    <frame name='2Dlaser_joints2' attached_to='base_link'>
+      <pose>0.03 0 0.112 0 -0 0</pose>
+    </frame>
+    <frame name='laser_link2' attached_to='2Dlaser_joints2'/>
+    <frame name='camera_joints' attached_to='base_link'>
+      <pose>0.12 0 0.12 0 -0 0</pose>
+    </frame>
+    <frame name='camera_link' attached_to='camera_joints'/>
+    <frame name='imu_joints' attached_to='base_link'>
+      <pose>-0.1 0 0.02 0 -0 0</pose>
+    </frame>
+    <frame name='imu_link' attached_to='imu_joints'/>
+  </model>
+</sdf>
